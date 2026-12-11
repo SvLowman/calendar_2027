@@ -1,0 +1,533 @@
+* {
+    box-sizing: border-box;
+    /* border: 1px solid black;
+    margin: 1rem;*/
+    font-family: "Segoe UI", sans-serif;
+    color: var(--black);
+  }
+  
+  :root {
+    --black: #03010c;
+    --white: #fff7e5;
+    --paper: #fdf9e0;
+    --paper-2: #f8fbe0;
+    --papershade: #dbca9c;
+    --dark: #100d18;
+    --blue: #475f69;
+    --lightblue: #8da8b1;
+    --green: #2e4e37;
+    --lightgreen: #667862;
+    --red: #590014;
+    --lightred: #fe1e28;
+    --accent-1: #e7cdbc;
+    --accent-2: #fbbe92;
+    --accent-3: #dfa692;
+    --cube: 1rem;
+  }
+/*
+    :root {
+    --black: #000a01;
+    --white: #fefefc;
+    --paper: #f1f1e9;
+    --paper-2: #fbf6f2;
+    --papershade: #757a66;
+    --dark: #191c09;
+    --blue: #225eb6;
+    --lightblue: #80b3f4;
+    --green: #00b234;
+    --lightgreen: #5ef15b;
+    --red: #d72c00;
+    --lightred: #f03f00;
+    --accent-1: #0ffba6;
+    --accent-2: #e5b702;
+    --accent-3: #bbe700;
+    --cube: 1rem;
+  }
+  */
+
+  .page-wrapper {
+    background: linear-gradient(var(--accent-1), var(--accent-3), var(--accent-2));
+    display: flex;
+    justify-content: center;
+  }
+  
+  .header-container {
+    background: var(--blue);
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .header-container-title {
+    color: var(--white);
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+  }
+  
+  .quiz-container {
+    background: var(--paper);
+    margin: var(--cube);
+    padding: var(--cube);
+    border-radius: var(--cube);
+    max-width: 600px;
+  }
+  
+  .instruction {
+    font-style: oblique;
+  }
+  
+  /* Akkordeon */
+  
+  .accordion-container {
+    margin: var(--cube) 0;
+  }
+  
+  .accordion-button {
+    width: 100%;
+    padding: 0 var(--cube);
+    background-color: var(--blue);
+    color: var(--white);
+    font-size: var(--cube);
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    margin: 0;
+  }
+  
+  .accordion-button span {
+    color: var(--white);
+    font-weight: bold;
+  }
+  
+  .accordion-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+    background-color: var(--white);
+    padding: 0 var(--cube); /* Set padding to zero initially */
+  }
+  
+  .accordion-panel.open {
+    max-height: fit-content; /* Adjust as needed */
+    padding: var(--cube); /* Adds padding when open */
+  }
+
+  .accordion-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--cube);
+    margin-bottom: var(--cube);
+  }
+  
+  /* Memory */
+  
+  .memory-game-container {
+    margin: var(--cube) 0;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .memory-cards-container {
+    display: flex;
+    justify-content: center;
+    gap: var(--cube);
+    flex-wrap: wrap;
+    background: var(--white);
+    border: 1px solid var(--papershade);
+    padding: var(--cube);
+  }
+  
+  .memory-card {
+    width: 8rem;
+    height: 8rem;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(0);
+    transition: transform 0.5s;
+    cursor: pointer;
+  }
+
+  @media (max-width: 399px) {
+    .memory-card {
+      width: 7.5rem;
+      height: 7.5rem;
+      font-size: 0.8rem;
+    }
+  }
+  
+  .memory-card.flipped {
+    transform: rotateY(180deg);
+  }
+  
+  .memory-card-front,
+  .memory-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    margin: 0;
+  }
+  
+  .memory-card-back {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--lightblue);
+  }
+  
+  .memory-card-front {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    text-align: center;
+    background-color: var(--white);
+    transform: rotateY(180deg);
+  }
+
+.memory-card-front.is-text {
+  padding: 1rem;
+}
+
+.memory-card-front.is-image {
+  padding: 0;
+}
+
+  .memory-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* oder: contain, wenn nichts abgeschnitten werden soll */
+    display: block;
+  }
+  
+  .memory-feedback-container {
+    margin-top:var(--cube);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .memory-feedback-pair,
+  .memory-feedback-final {
+    display: none;
+    padding: var(--cube);
+  }
+  
+  .memory-feedback-continue {
+    padding: var(--cube);
+    border-radius: 2rem;
+    border: 1px solid var(--lightblue);
+    color: var(--white);
+    font-weight: bold;
+    background: var(--blue);
+  }
+  
+  .refresh-memory-button {
+    padding: var(--cube);
+    border-radius: 2rem;
+    border: 1px solid var(--dark);
+    font-weight: bold;
+    background: none;
+  }
+  
+  /* Single-Choice-Quiz */
+  
+  .single-choice-container{
+    background: var(--white);
+    border: 1px solid var(--papershade);
+    padding: var(--cube);
+    margin: var(--cube) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--cube);
+    align-items: center;
+  }
+  
+  .single-choice-question {
+    font-weight: bold;
+  }
+  
+  .single-choice-options-container {
+    background: var(--paper-2);
+    width: 100%;
+  }
+  
+  .single-choice-options-container form{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: var(--cube);
+  }
+  
+  .single-choice-option input {
+    margin-right: var(--cube);
+  }
+  
+  .single-choice-submit-button {
+    margin-top: var(--cube);
+    padding: var(--cube);
+    border-radius: 2rem;
+    border: 1px solid var(--lightblue);
+    color: var(--white);
+    font-weight: bold;
+    background: var(--blue);
+  }
+  
+  .single-choice-feedback-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cube);
+    align-items: center;
+    text-align: center;
+  }
+  
+  .single-choice-feedback {
+    padding: var(--cube);
+    display: none;
+  }
+  
+  .single-choice-feedback div {
+    color: var(--white);
+    font-weight: bold;
+  }
+  
+  .refresh-single-choice-button {
+    padding: var(--cube);
+    border-radius: 2rem;
+    border: 1px solid var(--dark);
+    font-weight: bold;
+    background: none;
+    margin-bottom: var(--cube);
+  }
+  
+  .footer-container {
+    margin-top: 2rem;
+    padding: var(--cube);
+    background: var(--blue);
+    display: flex;
+    justify-content: center;
+  }
+  
+  /* +++ */
+  
+  .footer-container div {
+    color: var(--white);
+  }
+
+/* Anpassungen für die Elemente des Parcours 2027 */
+.quiz-wrapper {
+  width: min(100%, calc(600px + 2 * var(--cube)));
+}
+
+.header-container-title {
+  margin: 0;
+}
+
+.accordion-button span {
+  display: block;
+  margin: 1em 0;
+}
+
+.accordion-button:focus-visible,
+.memory-card:focus-visible {
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+}
+
+.memory-card {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.memory-card-front,
+.memory-card-back {
+  inset: 0;
+}
+
+.memory-feedback-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--papershade);
+  border-radius: var(--cube);
+  background: var(--paper);
+  text-align: center;
+}
+
+.memory-feedback-dialog::backdrop {
+  background: rgb(16 13 24 / 60%);
+}
+
+.memory-dialog-result {
+  width: fit-content;
+  margin: 0 auto;
+  background: var(--green);
+}
+
+.memory-feedback-pair:not(:empty),
+.memory-feedback-final:not(:empty),
+.single-choice-feedback:has(div:not(:empty)) {
+  display: block;
+}
+
+.single-choice-feedback-container:has(.single-choice-answer:empty),
+.geography-task .single-choice-feedback-container:has(.single-choice-feedback div:empty) {
+  display: none;
+}
+
+@media (max-width: 350px) {
+  .memory-card {
+    width: calc((100% - var(--cube)) / 2);
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+.city-task {
+  margin: var(--cube) 0;
+  padding: var(--cube);
+  border: 1px solid var(--papershade);
+  background: var(--white);
+}
+
+.city-task label {
+  display: block;
+  font-weight: bold;
+}
+
+.geography-task {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.geography-task .single-choice-feedback-container {
+  margin-top: var(--cube);
+}
+
+.geography-task .single-choice-submit-button:not([hidden]) {
+  display: block;
+}
+
+.geography-task .refresh-single-choice-button {
+  margin: var(--cube) 0 0;
+}
+
+.city-field + .city-field {
+  margin-top: var(--cube);
+}
+
+.city-field select {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  border: 2px solid var(--papershade);
+  background: var(--paper-2);
+  font: inherit;
+}
+
+.city-field select[data-result="correct"] {
+  border-color: var(--green);
+}
+
+.city-field select[data-result="incorrect"] {
+  border-color: var(--red);
+}
+
+.city-field-result {
+  font-size: 0.9rem;
+}
+
+.population-task .single-choice-feedback-container {
+  margin-top: var(--cube);
+}
+
+.population-task .refresh-single-choice-button:not([hidden]) {
+  display: block;
+  margin: var(--cube) auto 0;
+}
+
+.population-scene {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.8;
+  margin-top: 0.5rem;
+  border: 1px solid var(--papershade);
+  background: var(--paper-2);
+}
+
+.population-circle {
+  position: absolute;
+  top: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.population-circle-small {
+  left: 10%;
+  background: var(--black);
+}
+
+.population-circle-large {
+  left: 100%;
+  background: var(--accent-1);
+}
+
+.population-circle-estimate {
+  left: 46%;
+  background: var(--blue);
+}
+
+.population-circle-correct {
+  background: var(--green);
+}
+
+.population-legend,
+.population-scale {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.85rem;
+}
+
+.population-legend {
+  padding: 0;
+  list-style: none;
+}
+
+.population-legend li::before {
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: var(--black);
+  content: "";
+}
+
+.population-legend li + li::before {
+  background: var(--accent-1);
+}
+
+.population-slider {
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+.population-estimate {
+  margin-bottom: 0;
+  font-weight: bold;
+}
