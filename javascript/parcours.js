@@ -26,10 +26,12 @@
     return items;
   }
 
-  function station(instruction, content) {
+  function station(number, instruction, content) {
     const section = element("section", "", "quiz-container");
     const instructions = element("div", "", "instruction-container");
-    instructions.append(element("div", instruction, "instruction"));
+    const text = element("div", "", "instruction");
+    text.append(element("span", number, "instruction-number"), document.createTextNode(` ${instruction}`));
+    instructions.append(text);
     section.append(instructions, content);
     return section;
   }
@@ -43,11 +45,6 @@
     button.append(element("span", label));
     button.setAttribute("aria-controls", panel.id);
     button.setAttribute("aria-expanded", "false");
-    button.addEventListener("click", () => {
-      const open = panel.classList.toggle("open");
-      panel.inert = !open;
-      button.setAttribute("aria-expanded", String(open));
-    });
     panel.append(...content);
     item.append(button, panel);
     return item;
@@ -62,7 +59,7 @@
     if (geography) {
       wrapper.append(accordionItem("Diese Stadt liegt...", "accordion-geography", renderGeography(geography)));
     }
-    return station("🗽 Tippe auf die blauen Balken, um mehr Informationen zu bekommen!", wrapper);
+    return station("1️⃣", "Tippe auf die blauen Balken, um mehr Informationen zu bekommen!", wrapper);
   }
 
   function renderGeography({ fields }) {
@@ -87,6 +84,7 @@
       const placeholder = element("option", `${name} auswählen`);
       placeholder.value = "";
       placeholder.disabled = true;
+      placeholder.hidden = true;
       placeholder.defaultSelected = true;
       select.append(placeholder, ...options.map((option) => element("option", option)));
       field.append(select, result);
@@ -182,6 +180,7 @@
 
     function updateEstimate() {
       const position = Number(slider.value) / Number(slider.max);
+      slider.style.setProperty("--slider-progress", `${position * 100}%`);
       // Eine Mischung aus linearer und logarithmischer Skala.
       const linear = minimum + (maximum - minimum) * position;
       const logarithmic = minimum * (maximum / minimum) ** position;
@@ -220,16 +219,17 @@
     });
     form.append(label, scene, legend, slider, scale, estimate, feedbackArea, submit, retry);
     updateEstimate();
-    return station("🗽 Schätze die Größe der Stadt mit dem Schieberegler!", form);
+    return station("2️⃣", "Schätze die Größe der Stadt mit dem Schieberegler!", form);
   }
 
-  function renderMemory(pairs) {
+  function renderMemory(pairs, city) {
     const game = element("div", "", "memory-game-container");
     const board = element("div", "", "memory-cards-container");
     const feedbackArea = element("div", "", "memory-feedback-container");
     const feedback = element("div", "", "memory-feedback-pair");
     feedback.setAttribute("role", "status");
     const dialog = element("dialog", "", "memory-feedback-dialog");
+    const dialogPhoto = element("img", "", "memory-dialog-image");
     const dialogResult = element("div", "", "single-choice-feedback memory-dialog-result");
     dialogResult.append(element("div", "Das ist richtig!"));
     const pairFeedback = element("p");
@@ -238,7 +238,7 @@
     dialog.setAttribute("aria-label", "Richtiges Paar");
     dialog.setAttribute("aria-describedby", pairFeedback.id);
     next.autofocus = true;
-    dialog.append(dialogResult, pairFeedback, next);
+    dialog.append(dialogPhoto, dialogResult, pairFeedback, next);
     const final = element("div", "", "memory-feedback-final");
     final.setAttribute("role", "status");
     const restart = element("button", "Noch einmal!", "refresh-memory-button");
@@ -265,6 +265,8 @@
       const [first, second] = selected;
       if (first.pair === second.pair) {
         matches++;
+        dialogPhoto.src = first.pair.image;
+        dialogPhoto.alt = first.pair.imageAlt;
         pairFeedback.textContent = first.pair.feedback;
         feedbackTimer = setTimeout(() => dialog.showModal(), 2000);
         return;
@@ -315,6 +317,11 @@
         button.addEventListener("click", () => flipCard(card));
         return button;
       }));
+      if (city) {
+        const titleContainer = element("div", "", "memory-title-container");
+        titleContainer.append(element("h2", `Gebäude und Orte in ${city}`, "memory-title"));
+        board.prepend(titleContainer);
+      }
     }
 
     dialog.addEventListener("cancel", (event) => event.preventDefault());
@@ -336,7 +343,7 @@
     feedbackArea.append(feedback, final, restart);
     game.append(board, feedbackArea, dialog);
     startGame();
-    return station("🗽 Decke die Kartenpaare auf, die zueinander gehören!", game);
+    return station("3️⃣", "Decke die Kartenpaare auf, die zueinander gehören!", game);
   }
 
   function renderQuestion(entry) {
@@ -404,8 +411,8 @@
 
   const questions = element("div");
   questions.append(...data.quiz.map(renderQuestion));
-  const quiz = station("🗽 Tippe auf die richtige Antwort und überprüfe deine Auswahl!", questions);
+  const quiz = station("4️⃣", "Tippe auf die richtige Antwort und überprüfe deine Auswahl!", questions);
   container.append(renderAccordion(data.accordion, data.geography));
   if (data.population) container.append(renderPopulation(data.population));
-  container.append(renderMemory(data.memory), quiz);
+  container.append(renderMemory(data.memory, data.population?.city), quiz);
 })();

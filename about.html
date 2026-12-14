@@ -5,15 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Über den Kalender | Fotokalender 2027</title>
   <link rel="stylesheet" href="css/style.css">
+  <script defer src="javascript/accordion.js"></script>
 </head>
 <body>
   <div class="page-wrapper">
     <div class="quiz-wrapper">
       <header class="header-container">
-        <h1 class="header-container-title">Über den Kalender</h1>
+        <h1 class="header-container-title">Die 13 größten Städte Deutschlands</h1>
       </header>
       <main>
         <!-- Hier können später Inhaltsabschnitte mit der Klasse quiz-container ergänzt werden. -->
+         <div class="quiz-container">
+          <h2>Herzlich willkommen!</h2>
+          <p>Mit diesem Kalender entdeckt ihr im Laufe des Jahres die 13 größten Städte Deutschlands. Dabei begegnet ihr berühmten Bauwerken, besonderen Orten und manchmal auch spannenden Geschichten.</p>
+          <h3>So funktioniert euer Kalender</h3>
+          <p>Auf jedem Kalenderblatt findet ihr ein Foto aus einer anderen deutschen Stadt.</p>
+          <p>Die Reise beginnt auf dem Titelblatt mit der Stadt auf Platz 13. Im Januar geht es weiter mit Platz 12, im Februar mit Platz 11 und so weiter. Mit jedem Monat kommt ihr der größten Stadt Deutschlands ein Stück näher.</p>
+          <h3>Ein Bild, ein Code und Wissen für die Hosentasche</h3>
+          <p>Auf jedem Bild findet ihr einen QR-Code. Scannt ihn mit einem Smartphone oder Tablet und entdeckt mehr über das, was ihr auf dem Foto seht.</p>
+          <p>Dabei könnt ihr zum Beispiel herausfinden:</p>
+          <ul>
+            <li>Was ist auf dem Foto zu sehen?</li>
+            <li>Wo in Deutschland liegt die Stadt?</li>
+            <li>Was macht diese Stadt besonders?</li>
+            <li>Was gibt es dort sonst noch zu entdecken?</li>
+          </ul>
+          <p>Vielleicht entdeckt ihr sogar eine Stadt, die ihr unbedingt einmal besuchen möchtet.</p>
+         </div>
+         <div class="quiz-container">
+          <h2>Oft gestellte Fragen</h2>
+          <p><i>Klicke auf die blauen Balken, um mehr zu erfahren!</i></p>
+          <div class="accordion-container">
+            <button type="button" class="accordion-button" aria-expanded="false" aria-controls="faq-1">
+              <span>Was bedeutet hier eigentlich „größte Stadt“?</span>
+           </button>
+           <div class="accordion-panel" id="faq-1" inert>
+             <p>Eine Stadt kann auf verschiedene Arten groß sein. Sie kann zum Beispiel eine besonders große Fläche haben oder es können besonders viele Menschen dort wohnen.</p>
+             <p>Für unseren Kalender zählt die <b>Einwohnerzahl</b>. Je mehr Menschen in einer Stadt wohnen, desto weiter vorne steht sie in unserer Rangliste.</p>
+           </div>
+           <div class="accordion-container">
+            <button type="button" class="accordion-button" aria-expanded="false" aria-controls="faq-2">
+              <span>Was ist eine Großstadt?</span>
+           </button>
+           <div class="accordion-panel" id="faq-2" inert>
+             <p>In Deutschland bezeichnet man eine Stadt als Großstadt, wenn dort mindestens 100.000 Menschen leben.</p>
+             <p>Alle 13 Städte unseres Kalenders haben sogar jeweils mehr als eine halbe Million Einwohner.</p>
+           </div>
+          <div class="accordion-container">
+            <button type="button" class="accordion-button" aria-expanded="false" aria-controls="faq-3">
+              <span>Bleibt die Rangfolge der 13 Städte immer gleich?</span>
+           </button>
+           <div class="accordion-panel" id="faq-3" inert>
+             <p>Nein. Diese Rangliste ist eine Momentaufnahme. Sie zeigt, wie die Reihenfolge am Ende des Jahres 2025 aussah.</p>
+             <p>Einige der Städte sind fast gleich groß. Deshalb kann es passieren, dass eine Stadt eine andere innerhalb kurzer Zeit überholt.</p>
+             <p>Vielleicht sieht die Rangliste im nächsten Jahr schon wieder anders aus.</p>
+           </div>
+           <div class="accordion-container">
+            <button type="button" class="accordion-button" aria-expanded="false" aria-controls="faq-4">
+              <span>Warum verändert sich die Einwohnerzahl einer Stadt?</span>
+           </button>
+           <div class="accordion-panel" id="faq-4" inert>
+             <p>Jeden Tag verändert sich etwas in einer Stadt.</p>
+             <ul>
+              <li>Kinder werden geboren.</li>
+              <li>Menschen sterben.</li>
+              <li>Menschen ziehen in die Stadt.</li>
+              <li>Menschen ziehen aus der Stadt weg.</li>
+             </ul>
+             <p>Wenn mehr Menschen hinzukommen als wegfallen, wächst die Einwohnerzahl. Im umgekehrten Fall sinkt sie.</p>
+           </div>
+         </div>
+         <div class="accordion-container">
+            <button type="button" class="accordion-button" aria-expanded="false" aria-controls="faq-5">
+              <span>Woher weiß man, wie viele Menschen in einer Stadt leben?</span>
+           </button>
+           <div class="accordion-panel" id="faq-5" inert>
+             <p>Wenn Menschen umziehen, müssen sie ihren neuen Wohnort anmelden. Die Städte und Gemeinden führen darüber Verzeichnisse.</p>
+             <p>Außerdem gibt es statistische Ämter, die viele Informationen sammeln und auswerten. Dazu gehören auch die Einwohnerzahlen der Städte.</p>
+           </div>
+         </div>
+         <div class="accordion-container">
+            <button type="button" class="accordion-button" aria-expanded="false" aria-controls="faq-6">
+              <span>Warum finde ich im Internet manchmal unterschiedliche Einwohnerzahlen für dieselbe Stadt?</span>
+           </button>
+           <div class="accordion-panel" id="faq-6" inert>
+             <p>Zum einen ändern sich Einwohnerzahlen mit der Zeit. Manchmal werden als Einwohner aber auch die Menschen mitgezählt, die im <b>Ballungsraum</b> wohnen, also in der näheren Umgebung der Großstadt.</p>
+             <p>Für unsere Rangliste zählen nur die Menschen, die innerhalb der Stadtgrenzen wohnen.</p>
+             <p>Es lohnt sich also, bei einer Einwohnerzahl immer genau hinzuschauen: Woher stammt die Zahl, für welches Gebiet gilt sie und wie alt ist sie?</p>
+           </div>
+         </div>
+         </div>
+       </div>
       </main>
       <footer class="footer-container"><div>Im Advent 2026</div></footer>
     </div>

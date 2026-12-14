@@ -7,21 +7,23 @@
   }
   
   :root {
-    --black: #03010c;
-    --white: #fff7e5;
-    --paper: #fdf9e0;
-    --paper-2: #f8fbe0;
-    --papershade: #dbca9c;
-    --dark: #100d18;
-    --blue: #475f69;
-    --lightblue: #8da8b1;
-    --green: #2e4e37;
-    --lightgreen: #667862;
-    --red: #590014;
-    --lightred: #fe1e28;
-    --accent-1: #e7cdbc;
-    --accent-2: #fbbe92;
-    --accent-3: #dfa692;
+    --black: #000105;
+    --white: #fefef6;
+    --paper: #fdf9ee;
+    --paper-2: #fdfbef;
+    --papershade: #f4ecd7;
+    --dark: #030c13;
+    --blue-shade: #0B1833;
+    --blue: #122452;
+    --lightblue-shade: #61A0D8;
+    --lightblue: #74beff;
+    --green: #669d5c;
+    --lightgreen: #93c180;
+    --red: #e95748;
+    --lightred: #f46060;
+    --accent-1: #fbab30;
+    --accent-2: #d3cd6f;
+    --accent-3: #7dcbbb;
     --cube: 1rem;
   }
 /*
@@ -46,7 +48,7 @@
   */
 
   .page-wrapper {
-    background: linear-gradient(var(--accent-1), var(--accent-3), var(--accent-2));
+    background: linear-gradient(var(--accent-1), var(--accent-2), var(--accent-3));
     display: flex;
     justify-content: center;
   }
@@ -75,6 +77,10 @@
   
   .instruction {
     font-style: oblique;
+  }
+
+  .instruction-number {
+    font-style: normal;
   }
   
   /* Akkordeon */
@@ -138,6 +144,16 @@
     background: var(--white);
     border: 1px solid var(--papershade);
     padding: var(--cube);
+  }
+
+  .memory-title-container {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  .memory-title {
+    margin: 0 0 1rem;
+    font-size: 1rem;
   }
   
   .memory-card {
@@ -366,6 +382,13 @@
   background: rgb(16 13 24 / 60%);
 }
 
+.memory-dialog-image {
+  display: block;
+  max-width: min(100%, 300px);
+  max-height: 300px;
+  margin: 0 auto var(--cube);
+}
+
 .memory-dialog-result {
   width: fit-content;
   margin: 0 auto;
@@ -431,8 +454,59 @@
   margin-top: 0.4rem;
   padding: 0.5rem;
   border: 2px solid var(--papershade);
+  border-radius: 0;
   background: var(--paper-2);
   font: inherit;
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .geography-task select,
+  .geography-task select::picker(select) {
+    appearance: base-select;
+  }
+
+  .geography-task select::picker(select) {
+    border: 2px solid var(--papershade);
+    border-radius: 0 0 var(--cube) var(--cube);
+    background: var(--paper-2);
+    box-shadow: none;
+  }
+
+  .geography-task option {
+    padding-block: 0.5rem;
+  }
+
+  .geography-task option::checkmark {
+    display: none;
+    content: none;
+  }
+}
+
+@media (hover: hover) {
+  .memory-card:not(.flipped):hover .memory-card-back {
+    background-color: var(--lightblue-shade);
+  }
+
+  .accordion-button:hover,
+  .single-choice-submit-button:hover,
+  .memory-feedback-continue:enabled:hover {
+    background-color: var(--blue-shade);
+  }
+
+  .city-field select:enabled:hover {
+    background-color: var(--papershade);
+  }
+
+  .refresh-single-choice-button:enabled:hover,
+  .refresh-memory-button:enabled:hover {
+    background-color: var(--paper-2);
+  }
+
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    .geography-task option:enabled:hover {
+      background-color: var(--papershade);
+    }
+  }
 }
 
 .city-field select[data-result="correct"] {
@@ -480,7 +554,7 @@
 
 .population-circle-large {
   left: 100%;
-  background: var(--accent-1);
+  background: var(--lightred);
 }
 
 .population-circle-estimate {
@@ -517,14 +591,82 @@
 }
 
 .population-legend li + li::before {
-  background: var(--accent-1);
+  background: var(--lightred);
 }
 
+/* Ohne passende Schienen- und Griffselektoren bleibt der Regler nativ. */
 .population-slider {
   width: 100%;
   min-height: 2rem;
   margin: 0;
-  accent-color: var(--blue);
+}
+
+/* WebKit/Blink (inklusive iPhone-Safari) oder Firefox. */
+@supports ((appearance: none) and (
+  (selector(::-webkit-slider-runnable-track) and selector(::-webkit-slider-thumb)) or
+  (selector(::-moz-range-track) and selector(::-moz-range-thumb))
+)) {
+  .population-slider {
+    --slider-track-height: 0.5rem;
+    --slider-thumb-size: 1.5rem;
+    --slider-blue: var(--blue);
+    --slider-lightblue: var(--lightblue);
+    --slider-track: linear-gradient(to right, var(--slider-blue) var(--slider-progress, 0%), var(--slider-lightblue) var(--slider-progress, 0%));
+    appearance: none;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+  }
+
+  @media (hover: hover) {
+    .population-slider:enabled:hover {
+      --slider-blue: var(--blue-shade);
+      --slider-lightblue: var(--lightblue-shade);
+    }
+  }
+
+  .population-slider::-webkit-slider-runnable-track {
+    height: var(--slider-track-height);
+    border-radius: 999px;
+    background: var(--slider-track);
+  }
+
+  .population-slider::-moz-range-track {
+    height: var(--slider-track-height);
+    border-radius: 999px;
+    background: var(--slider-track);
+  }
+
+  .population-slider::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+    margin-top: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2);
+    border: 4px solid var(--white);
+    border-radius: 50%;
+    background: var(--slider-blue);
+  }
+
+  .population-slider::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+    border: 4px solid var(--white);
+    border-radius: 50%;
+    background: var(--slider-blue);
+  }
+
+  .population-slider:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--dark);
+    outline-offset: 2px;
+  }
+
+  .population-slider:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--dark);
+    outline-offset: 2px;
+  }
 }
 
 .population-estimate {
