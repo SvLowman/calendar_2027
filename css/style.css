@@ -47,7 +47,13 @@
   }
   */
 
+  body {
+    margin: 0;
+  }
+
   .page-wrapper {
+    min-height: 100vh;
+    min-height: 100dvh;
     background: linear-gradient(var(--accent-1), var(--accent-2), var(--accent-3));
     display: flex;
     justify-content: center;
@@ -338,6 +344,13 @@
 /* Anpassungen für die Elemente des Parcours 2027 */
 .quiz-wrapper {
   width: min(100%, calc(600px + 2 * var(--cube)));
+  display: flex;
+  flex-direction: column;
+}
+
+.quiz-wrapper > main,
+.quiz-wrapper > .parcours-container {
+  flex-grow: 1;
 }
 
 .header-container-title {

@@ -1,4 +1,6 @@
 (() => {
+  const calendarYear = 2027;
+  const enforceMonthlyRelease = true; // Für lokale Tests auf false setzen.
   const page = document.querySelector("[data-parcours]");
   const container = page?.querySelector(".parcours-container");
   const data = parcoursDaten[page?.dataset.parcours];
@@ -9,6 +11,32 @@
     node.textContent = text;
     node.className = className;
     return node;
+  }
+
+  const month = Number(page.dataset.parcours);
+  if (enforceMonthlyRelease && month > 0) {
+    const berlinDate = new Intl.DateTimeFormat("de-DE", {
+      timeZone: "Europe/Berlin",
+      year: "numeric",
+      month: "numeric",
+    }).formatToParts(new Date());
+    const yearNow = Number(berlinDate.find(({ type }) => type === "year").value);
+    const monthNow = Number(berlinDate.find(({ type }) => type === "month").value);
+    if (yearNow * 12 + monthNow < calendarYear * 12 + month) {
+      const releaseDate = new Intl.DateTimeFormat("de-DE", {
+        timeZone: "UTC",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }).format(new Date(Date.UTC(calendarYear, month - 1, 1)));
+      const notice = element("section", "", "quiz-container");
+      notice.append(
+        element("h2", "Dieser Parcours öffnet bald"),
+        element("p", `Ab dem ${releaseDate} um 00:00 Uhr deutscher Zeit kannst du hier eine weitere Stadt entdecken.`),
+      );
+      container.append(notice);
+      return;
+    }
   }
 
   function image(src, alt) {
