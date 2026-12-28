@@ -43,43 +43,43 @@ const parcoursDaten = {
   },
   "01": {
     accordion: {
-      "panel-info": "Das Testbild zeigt drei farbige Balken.",
-      "panel-image": "assets/test-balken.png",
-      "panel-image-alt": "Drei Balken in Blau, Grün und Orange",
+      "panel-info": "DRESDEN ist für seine prächtigen Bauwerke und seine weltberühmten Kunstsammlungen bekannt. Jahrhundertelang saßen hier die sächsischen Kurfürsten und Könige und wollten für sich eine Residenzstadt, die sich neben Paris und Wien sehen lassen konnte.",
+      "panel-image": "assets/01-1-1.JPG",
+      "panel-image-alt": "Elbufer in Dresden",
     },
     geography: {
       fields: [
         {
           name: "Bundesland",
-          options: ["... in Baden-Württemberg", "... in Bayern", "... in Hessen", "... in Sachsen"],
-          answer: "... in Bayern",
+          options: ["... in Brandenburg", "... in Hessen", "... in Sachsen", "... in Thüringen"],
+          answer: "... in Sachsen",
         },
         {
           name: "Fluss",
-          options: ["... an der Isar", "... am Main", "... an der Pegnitz", "... an der Regnitz"],
-          answer: "... an der Pegnitz",
+          options: ["... an der Elbe", "... an der Mulde", "... an der Oder", "... an der Saale"],
+          answer: "... an der Elbe",
         },
       ],
     },
     population: {
-      city: "Nürnberg",
-      inhabitants: 530000,
+      city: "Dresden",
+      inhabitants: 565000,
     },
     memory: [
-      { text: "Blau", image: "assets/test-blau.png", imageAlt: "Blaue Fläche", feedback: "Blau passt zur blauen Fläche." },
-      { text: "Grün", image: "assets/test-gruen.png", imageAlt: "Grüne Fläche", feedback: "Grün passt zur grünen Fläche." },
-      { text: "Orange", image: "assets/test-orange.png", imageAlt: "Orangefarbene Fläche", feedback: "Orange passt zur orangefarbenen Fläche." },
+      { text: "Zwinger", image: "assets/01-3-1.JPG", imageAlt: "Nymphenbad im Zwinger", feedback: "Der Dresdner Zwinger ist ein riesiger Innenhof mit prächtigen Gebäuden, in dem Kurfürst August der Starke rauschende Feste feierte. Das Foto zeigt einen kleinen Teil des Zwingers, das sogenannte Nymphenbad." },
+      { text: "Semperoper", image: "assets/01-3-2.JPG", imageAlt: "Semperoper", feedback: "Die Semperoper verdankt ihren Namen dem Architekten Gottfried Semper. Er entwarf gleich zweimal ein Opernhaus für Dresden, denn das erste brannte 1869 ab." },
+      { text: "Zigaretten-Fabrik Yenidze", image: "assets/01-3-3.JPG", imageAlt: "Die ehemalige Zigaretten-Fabrik Yenidze", feedback: "Dieses Gebäude sieht aus wie eine Moschee. Tatsächlich wurden hier früher Zigaretten hergestellt, und der schlanke Turm war ein geschickt verkleideter Schornstein." },
     ],
     quiz: [
       {
-        question: "Wie viele Balken zeigt das Testbild?",
-        options: ["Drei", "Zwei", "Vier"],
-        feedback: "Das Testbild zeigt drei Balken.",
+        question: "Wonach ist der Dresdner Weihnachtsmarkt benannt?",
+        options: ["Stollen", "Adventskränze", "Christbaumkugeln"],
+        feedback: "Der Striezelmarkt heißt so nach den Christstollen, die in Dresden 'Striezel' genannt werden. Ursprünglich ist das der regionale Name für ein längliches Hefegebäck.",
       },
       {
-        question: "Welche Farbe hat der erste Balken?",
-        options: ["Blau", "Orange", "Grün"],
-        feedback: "Der erste Balken ist blau.",
+        question: "Was sammelte August der Starke in großen Mengen?",
+        options: ["Porzellan", "Modelleisenbahnen", "Mützen"],
+        feedback: "Der Kurfürst scherzte angeblich, er litte an der 'Porzellankrankheit'. Seine umfangreiche Porzellansammlung ist heute im Zwinger ausgestellt.",
       },
     ],
   },
